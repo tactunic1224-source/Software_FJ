@@ -1,0 +1,559 @@
+2026-11-29 10:30:54,442 INFO Cliente válido: operación exitosa
+2026-11-29 10:30:54,442 INFO Fin de operación: Cliente válido
+2026-11-29 10:30:54,442 ERROR Correo inválido: Correo inválido
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 251, in <lambda>
+    ('Correo inválido', lambda: s.registrar_cliente('C2','Luis','sin-correo'), False),
+                                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 60, in __init__
+    raise DatosInvalidos('Correo inválido')
+DatosInvalidos: Correo inválido
+2026-11-29 10:30:54,444 INFO Fin de operación: Correo inválido
+2026-11-29 10:30:54,444 ERROR Cliente duplicado: Identificador duplicado
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 252, in <lambda>
+    ('Cliente duplicado', lambda: s.registrar_cliente('C1','Luis','l@example.com'), False),
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 197, in _agregar
+    raise DatosInvalidos('Identificador duplicado')
+DatosInvalidos: Identificador duplicado
+2026-11-29 10:30:54,445 INFO Fin de operación: Cliente duplicado
+2026-11-29 10:30:54,445 INFO Crear sala: operación exitosa
+2026-11-29 10:30:54,445 INFO Fin de operación: Crear sala
+2026-11-29 10:30:54,445 INFO Crear equipo: operación exitosa
+2026-11-29 10:30:54,445 INFO Fin de operación: Crear equipo
+2026-11-29 10:30:54,445 INFO Crear asesoría: operación exitosa
+2026-11-29 10:30:54,445 INFO Fin de operación: Crear asesoría
+2026-11-29 10:30:54,445 ERROR Tarifa inválida: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 256, in <lambda>
+    ('Tarifa inválida', lambda: s.registrar_servicio(Sala,'S4',-100), False),
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 213, in registrar_servicio
+    return self._agregar(self.__servicios, clase(*args))
+                                           ~~~~~^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 78, in __init__
+    self.__tarifa = numero(tarifa, 0.01)
+                    ~~~~~~^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+2026-11-29 10:30:54,445 INFO Fin de operación: Tarifa inválida
+2026-11-29 10:30:54,445 INFO Reserva válida: operación exitosa
+2026-11-29 10:30:54,445 INFO Fin de operación: Reserva válida
+2026-11-29 10:30:54,445 INFO Confirmar con descuento e impuesto: operación exitosa
+2026-11-29 10:30:54,445 INFO Fin de operación: Confirmar con descuento e impuesto
+2026-11-29 10:30:54,445 ERROR Duración inválida: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 259, in <lambda>
+    ('Duración inválida', lambda: s.crear_reserva('R2','C1','S1',0), False),
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 218, in crear_reserva
+    return self._agregar(self.__reservas, Reserva(codigo, c, s, duracion))
+                                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 154, in __init__
+    self.__duracion = servicio.validar(duracion)
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 115, in validar
+    return numero(duracion, 1, 8)
+  File "/mnt/data/Software_FJ_Final/main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+2026-11-29 10:30:54,446 INFO Fin de operación: Duración inválida
+2026-11-29 10:30:54,446 ERROR Cliente inexistente: Identificador no encontrado
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 260, in <lambda>
+    ('Cliente inexistente', lambda: s.crear_reserva('R3','C9','S1',2), False),
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 216, in crear_reserva
+    c = self._buscar(self.__clientes, cliente)
+  File "/mnt/data/Software_FJ_Final/main.py", line 205, in _buscar
+    raise DatosInvalidos('Identificador no encontrado')
+DatosInvalidos: Identificador no encontrado
+2026-11-29 10:30:54,446 INFO Fin de operación: Cliente inexistente
+2026-11-29 10:30:54,446 INFO Deshabilitar equipo: operación exitosa
+2026-11-29 10:30:54,446 INFO Fin de operación: Deshabilitar equipo
+2026-11-29 10:30:54,446 INFO Reserva de equipo: operación exitosa
+2026-11-29 10:30:54,446 INFO Fin de operación: Reserva de equipo
+2026-11-29 10:30:54,446 ERROR Confirmar servicio no disponible: No se pudo confirmar: Servicio no disponible
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 172, in confirmar
+    total = self.procesar(impuesto, descuento)
+  File "/mnt/data/Software_FJ_Final/main.py", line 167, in procesar
+    raise ReservaError('Servicio no disponible')
+ReservaError: Servicio no disponible
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 263, in <lambda>
+    ('Confirmar servicio no disponible', lambda: s.reserva('R4').confirmar(), False),
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 174, in confirmar
+    raise ReservaError('No se pudo confirmar: ' + str(exc)) from exc
+ReservaError: No se pudo confirmar: Servicio no disponible
+2026-11-29 10:30:54,447 INFO Fin de operación: Confirmar servicio no disponible
+2026-11-29 10:30:54,447 INFO Cancelar reserva: operación exitosa
+2026-11-29 10:30:54,447 INFO Fin de operación: Cancelar reserva
+2026-11-29 10:30:54,447 ERROR Cancelar dos veces: La reserva ya fue cancelada
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 265, in <lambda>
+    ('Cancelar dos veces', lambda: s.reserva('R1').cancelar(), False),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 182, in cancelar
+    raise ReservaError('La reserva ya fue cancelada')
+ReservaError: La reserva ya fue cancelada
+2026-11-29 10:30:54,447 INFO Fin de operación: Cancelar dos veces
+2026-11-29 10:30:54,447 INFO Reserva asesoría: operación exitosa
+2026-11-29 10:30:54,447 INFO Fin de operación: Reserva asesoría
+2026-11-29 10:30:54,447 ERROR Descuento inválido: No se pudo confirmar: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 172, in confirmar
+    total = self.procesar(impuesto, descuento)
+  File "/mnt/data/Software_FJ_Final/main.py", line 168, in procesar
+    return self.__servicio.calcular_costo(self.__duracion, impuesto, descuento)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 108, in calcular_costo
+    descuento = numero(descuento, 0, 100)
+  File "/mnt/data/Software_FJ_Final/main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 267, in <lambda>
+    ('Descuento inválido', lambda: s.reserva('R5').confirmar(0,120), False),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 174, in confirmar
+    raise ReservaError('No se pudo confirmar: ' + str(exc)) from exc
+ReservaError: No se pudo confirmar: Número fuera del rango permitido
+2026-11-29 10:30:54,448 INFO Fin de operación: Descuento inválido
+2026-11-29 10:30:54,448 INFO Confirmar asesoría: operación exitosa
+2026-11-29 10:30:54,448 INFO Fin de operación: Confirmar asesoría
+2026-11-29 10:30:54,448 INFO Rehabilitar equipo: operación exitosa
+2026-11-29 10:30:54,448 INFO Fin de operación: Rehabilitar equipo
+2026-11-29 10:30:54,448 INFO Confirmar equipo: operación exitosa
+2026-11-29 10:30:54,448 INFO Fin de operación: Confirmar equipo
+2026-11-29 10:30:54,448 ERROR Parámetro faltante: Cliente.__init__() missing 1 required positional argument: 'correo'
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ_Final/main.py", line 233, in ejecutar
+    resultado = accion()
+  File "/mnt/data/Software_FJ_Final/main.py", line 271, in <lambda>
+    ('Parámetro faltante', lambda: s.registrar_cliente('C3','Ana'), False),
+                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ_Final/main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+TypeError: Cliente.__init__() missing 1 required positional argument: 'correo'
+2026-11-29 10:30:54,449 INFO Fin de operación: Parámetro faltante
+2026-11-29 10:30:55,362 INFO Registrar cliente: operación exitosa
+2026-11-29 10:30:55,362 INFO Fin de operación: Registrar cliente
+2026-11-29 10:30:55,362 INFO Crear servicio: operación exitosa
+2026-11-29 10:30:55,362 INFO Fin de operación: Crear servicio
+2026-11-29 10:30:55,363 INFO Crear reserva: operación exitosa
+2026-11-29 10:30:55,363 INFO Fin de operación: Crear reserva
+2026-11-29 10:30:55,363 INFO Confirmar reserva: operación exitosa
+2026-11-29 10:30:55,363 INFO Fin de operación: Confirmar reserva
+2026-11-29 10:30:55,363 INFO Consultar reservas: operación exitosa
+2026-11-29 10:30:55,363 INFO Fin de operación: Consultar reservas
+2026-11-29 10:30:55,363 INFO Sesión finalizada
+2026-11-29 05:35:52,962 INFO Registrar cliente: operación exitosa
+2026-11-29 05:35:52,962 INFO Fin de operación: Registrar cliente
+2026-11-29 05:35:59,690 INFO Consultar clientes: operación exitosa
+2026-11-29 05:35:59,691 INFO Fin de operación: Consultar clientes
+2026-11-29 05:36:04,759 INFO Consultar clientes: operación exitosa
+2026-11-29 05:36:04,759 INFO Fin de operación: Consultar clientes
+2026-11-29 05:36:26,643 INFO Crear servicio: operación exitosa
+2026-11-29 05:36:26,643 INFO Fin de operación: Crear servicio
+2026-11-29 05:36:49,373 ERROR Crear reserva: Identificador no encontrado
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 314, in <lambda>
+    "5": ("Crear reserva", lambda: s.crear_reserva(input("Código reserva: "), input("Código cliente: ").strip(), input("Código servicio: ").strip(), input("Duración en horas: "))),
+                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 217, in crear_reserva
+    s = self._buscar(self.__servicios, servicio)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 205, in _buscar
+    raise DatosInvalidos('Identificador no encontrado')
+DatosInvalidos: Identificador no encontrado
+2026-11-29 05:36:49,376 INFO Fin de operación: Crear reserva
+2026-11-29 05:37:05,455 ERROR Confirmar reserva: Identificador no encontrado
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 315, in <lambda>
+    "6": ("Confirmar reserva", lambda: s.reserva(input("Código reserva: ").strip()).confirmar(input("Impuesto % (Enter=0): ") or 0, input("Descuento % (Enter=0): ") or 0)),
+                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 225, in reserva
+    return self._buscar(self.__reservas, codigo)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 205, in _buscar
+    raise DatosInvalidos('Identificador no encontrado')
+DatosInvalidos: Identificador no encontrado
+2026-11-29 05:37:05,456 INFO Fin de operación: Confirmar reserva
+2026-11-29 05:37:21,712 INFO Cliente válido: operación exitosa
+2026-11-29 05:37:21,713 INFO Fin de operación: Cliente válido
+2026-11-29 05:37:21,713 ERROR Correo inválido: Correo inválido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 251, in <lambda>
+    ('Correo inválido', lambda: s.registrar_cliente('C2','Luis','sin-correo'), False),
+                                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 60, in __init__
+    raise DatosInvalidos('Correo inválido')
+DatosInvalidos: Correo inválido
+2026-11-29 05:37:21,715 INFO Fin de operación: Correo inválido
+2026-11-29 05:37:21,715 ERROR Cliente duplicado: Identificador duplicado
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 252, in <lambda>
+    ('Cliente duplicado', lambda: s.registrar_cliente('C1','Luis','l@example.com'), False),
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 197, in _agregar
+    raise DatosInvalidos('Identificador duplicado')
+DatosInvalidos: Identificador duplicado
+2026-11-29 05:37:21,716 INFO Fin de operación: Cliente duplicado
+2026-11-29 05:37:21,716 INFO Crear sala: operación exitosa
+2026-11-29 05:37:21,716 INFO Fin de operación: Crear sala
+2026-11-29 05:37:21,716 INFO Crear equipo: operación exitosa
+2026-11-29 05:37:21,716 INFO Fin de operación: Crear equipo
+2026-11-29 05:37:21,716 INFO Crear asesoría: operación exitosa
+2026-11-29 05:37:21,716 INFO Fin de operación: Crear asesoría
+2026-11-29 05:37:21,716 ERROR Tarifa inválida: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 256, in <lambda>
+    ('Tarifa inválida', lambda: s.registrar_servicio(Sala,'S4',-100), False),
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 213, in registrar_servicio
+    return self._agregar(self.__servicios, clase(*args))
+                                           ~~~~~^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 78, in __init__
+    self.__tarifa = numero(tarifa, 0.01)
+                    ~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+2026-11-29 05:37:21,717 INFO Fin de operación: Tarifa inválida
+2026-11-29 05:37:21,717 INFO Reserva válida: operación exitosa
+2026-11-29 05:37:21,717 INFO Fin de operación: Reserva válida
+2026-11-29 05:37:21,717 INFO Confirmar con descuento e impuesto: operación exitosa
+2026-11-29 05:37:21,717 INFO Fin de operación: Confirmar con descuento e impuesto
+2026-11-29 05:37:21,717 ERROR Duración inválida: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 259, in <lambda>
+    ('Duración inválida', lambda: s.crear_reserva('R2','C1','S1',0), False),
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 218, in crear_reserva
+    return self._agregar(self.__reservas, Reserva(codigo, c, s, duracion))
+                                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 154, in __init__
+    self.__duracion = servicio.validar(duracion)
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 115, in validar
+    return numero(duracion, 1, 8)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+2026-11-29 05:37:21,718 INFO Fin de operación: Duración inválida
+2026-11-29 05:37:21,718 ERROR Cliente inexistente: Identificador no encontrado
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 260, in <lambda>
+    ('Cliente inexistente', lambda: s.crear_reserva('R3','C9','S1',2), False),
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 216, in crear_reserva
+    c = self._buscar(self.__clientes, cliente)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 205, in _buscar
+    raise DatosInvalidos('Identificador no encontrado')
+DatosInvalidos: Identificador no encontrado
+2026-11-29 05:37:21,718 INFO Fin de operación: Cliente inexistente
+2026-11-29 05:37:21,719 INFO Deshabilitar equipo: operación exitosa
+2026-11-29 05:37:21,719 INFO Fin de operación: Deshabilitar equipo
+2026-11-29 05:37:21,719 INFO Reserva de equipo: operación exitosa
+2026-11-29 05:37:21,719 INFO Fin de operación: Reserva de equipo
+2026-11-29 05:37:21,719 ERROR Confirmar servicio no disponible: No se pudo confirmar: Servicio no disponible
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 172, in confirmar
+    total = self.procesar(impuesto, descuento)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 167, in procesar
+    raise ReservaError('Servicio no disponible')
+ReservaError: Servicio no disponible
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 263, in <lambda>
+    ('Confirmar servicio no disponible', lambda: s.reserva('R4').confirmar(), False),
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 174, in confirmar
+    raise ReservaError('No se pudo confirmar: ' + str(exc)) from exc
+ReservaError: No se pudo confirmar: Servicio no disponible
+2026-11-29 05:37:21,719 INFO Fin de operación: Confirmar servicio no disponible
+2026-11-29 05:37:21,719 INFO Cancelar reserva: operación exitosa
+2026-11-29 05:37:21,720 INFO Fin de operación: Cancelar reserva
+2026-11-29 05:37:21,720 ERROR Cancelar dos veces: La reserva ya fue cancelada
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 265, in <lambda>
+    ('Cancelar dos veces', lambda: s.reserva('R1').cancelar(), False),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 182, in cancelar
+    raise ReservaError('La reserva ya fue cancelada')
+ReservaError: La reserva ya fue cancelada
+2026-11-29 05:37:21,720 INFO Fin de operación: Cancelar dos veces
+2026-11-29 05:37:21,720 INFO Reserva asesoría: operación exitosa
+2026-11-29 05:37:21,720 INFO Fin de operación: Reserva asesoría
+2026-11-29 05:37:21,720 ERROR Descuento inválido: No se pudo confirmar: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 172, in confirmar
+    total = self.procesar(impuesto, descuento)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 168, in procesar
+    return self.__servicio.calcular_costo(self.__duracion, impuesto, descuento)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 108, in calcular_costo
+    descuento = numero(descuento, 0, 100)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 267, in <lambda>
+    ('Descuento inválido', lambda: s.reserva('R5').confirmar(0,120), False),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 174, in confirmar
+    raise ReservaError('No se pudo confirmar: ' + str(exc)) from exc
+ReservaError: No se pudo confirmar: Número fuera del rango permitido
+2026-11-29 05:37:21,721 INFO Fin de operación: Descuento inválido
+2026-11-29 05:37:21,722 INFO Confirmar asesoría: operación exitosa
+2026-11-29 05:37:21,722 INFO Fin de operación: Confirmar asesoría
+2026-11-29 05:37:21,722 INFO Rehabilitar equipo: operación exitosa
+2026-11-29 05:37:21,722 INFO Fin de operación: Rehabilitar equipo
+2026-11-29 05:37:21,722 INFO Confirmar equipo: operación exitosa
+2026-11-29 05:37:21,722 INFO Fin de operación: Confirmar equipo
+2026-11-29 05:37:21,722 ERROR Parámetro faltante: Cliente.__init__() missing 1 required positional argument: 'correo'
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 271, in <lambda>
+    ('Parámetro faltante', lambda: s.registrar_cliente('C3','Ana'), False),
+                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+TypeError: Cliente.__init__() missing 1 required positional argument: 'correo'
+2026-11-29 05:37:21,722 INFO Fin de operación: Parámetro faltante
+2026-11-29 05:41:30,599 INFO Cliente válido: operación exitosa
+2026-11-29 05:41:30,599 INFO Fin de operación: Cliente válido
+2026-11-29 05:41:30,599 ERROR Correo inválido: Correo inválido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 251, in <lambda>
+    ('Correo inválido', lambda: s.registrar_cliente('C2','Luis','sin-correo'), False),
+                                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 60, in __init__
+    raise DatosInvalidos('Correo inválido')
+DatosInvalidos: Correo inválido
+2026-11-29 05:41:30,601 INFO Fin de operación: Correo inválido
+2026-11-29 05:41:30,602 ERROR Cliente duplicado: Identificador duplicado
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 252, in <lambda>
+    ('Cliente duplicado', lambda: s.registrar_cliente('C1','Luis','l@example.com'), False),
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 197, in _agregar
+    raise DatosInvalidos('Identificador duplicado')
+DatosInvalidos: Identificador duplicado
+2026-11-29 05:41:30,602 INFO Fin de operación: Cliente duplicado
+2026-11-29 05:41:30,602 INFO Crear sala: operación exitosa
+2026-11-29 05:41:30,602 INFO Fin de operación: Crear sala
+2026-11-29 05:41:30,602 INFO Crear equipo: operación exitosa
+2026-11-29 05:41:30,602 INFO Fin de operación: Crear equipo
+2026-11-29 05:41:30,602 INFO Crear asesoría: operación exitosa
+2026-11-29 05:41:30,603 INFO Fin de operación: Crear asesoría
+2026-11-29 05:41:30,603 ERROR Tarifa inválida: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 256, in <lambda>
+    ('Tarifa inválida', lambda: s.registrar_servicio(Sala,'S4',-100), False),
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 213, in registrar_servicio
+    return self._agregar(self.__servicios, clase(*args))
+                                           ~~~~~^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 78, in __init__
+    self.__tarifa = numero(tarifa, 0.01)
+                    ~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+2026-11-29 05:41:30,603 INFO Fin de operación: Tarifa inválida
+2026-11-29 05:41:30,603 INFO Reserva válida: operación exitosa
+2026-11-29 05:41:30,603 INFO Fin de operación: Reserva válida
+2026-11-29 05:41:30,604 INFO Confirmar con descuento e impuesto: operación exitosa
+2026-11-29 05:41:30,604 INFO Fin de operación: Confirmar con descuento e impuesto
+2026-11-29 05:41:30,604 ERROR Duración inválida: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 259, in <lambda>
+    ('Duración inválida', lambda: s.crear_reserva('R2','C1','S1',0), False),
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 218, in crear_reserva
+    return self._agregar(self.__reservas, Reserva(codigo, c, s, duracion))
+                                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 154, in __init__
+    self.__duracion = servicio.validar(duracion)
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 115, in validar
+    return numero(duracion, 1, 8)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+2026-11-29 05:41:30,604 INFO Fin de operación: Duración inválida
+2026-11-29 05:41:30,604 ERROR Cliente inexistente: Identificador no encontrado
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 260, in <lambda>
+    ('Cliente inexistente', lambda: s.crear_reserva('R3','C9','S1',2), False),
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 216, in crear_reserva
+    c = self._buscar(self.__clientes, cliente)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 205, in _buscar
+    raise DatosInvalidos('Identificador no encontrado')
+DatosInvalidos: Identificador no encontrado
+2026-11-29 05:41:30,605 INFO Fin de operación: Cliente inexistente
+2026-11-29 05:41:30,605 INFO Deshabilitar equipo: operación exitosa
+2026-11-29 05:41:30,605 INFO Fin de operación: Deshabilitar equipo
+2026-11-29 05:41:30,605 INFO Reserva de equipo: operación exitosa
+2026-11-29 05:41:30,605 INFO Fin de operación: Reserva de equipo
+2026-11-29 05:41:30,605 ERROR Confirmar servicio no disponible: No se pudo confirmar: Servicio no disponible
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 172, in confirmar
+    total = self.procesar(impuesto, descuento)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 167, in procesar
+    raise ReservaError('Servicio no disponible')
+ReservaError: Servicio no disponible
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 263, in <lambda>
+    ('Confirmar servicio no disponible', lambda: s.reserva('R4').confirmar(), False),
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 174, in confirmar
+    raise ReservaError('No se pudo confirmar: ' + str(exc)) from exc
+ReservaError: No se pudo confirmar: Servicio no disponible
+2026-11-29 05:41:30,606 INFO Fin de operación: Confirmar servicio no disponible
+2026-11-29 05:41:30,606 INFO Cancelar reserva: operación exitosa
+2026-11-29 05:41:30,606 INFO Fin de operación: Cancelar reserva
+2026-11-29 05:41:30,606 ERROR Cancelar dos veces: La reserva ya fue cancelada
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 265, in <lambda>
+    ('Cancelar dos veces', lambda: s.reserva('R1').cancelar(), False),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 182, in cancelar
+    raise ReservaError('La reserva ya fue cancelada')
+ReservaError: La reserva ya fue cancelada
+2026-11-29 05:41:30,607 INFO Fin de operación: Cancelar dos veces
+2026-11-29 05:41:30,607 INFO Reserva asesoría: operación exitosa
+2026-11-29 05:41:30,607 INFO Fin de operación: Reserva asesoría
+2026-11-29 05:41:30,607 ERROR Descuento inválido: No se pudo confirmar: Número fuera del rango permitido
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 172, in confirmar
+    total = self.procesar(impuesto, descuento)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 168, in procesar
+    return self.__servicio.calcular_costo(self.__duracion, impuesto, descuento)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 108, in calcular_costo
+    descuento = numero(descuento, 0, 100)
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 31, in numero
+    raise DatosInvalidos('Número fuera del rango permitido')
+DatosInvalidos: Número fuera del rango permitido
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 267, in <lambda>
+    ('Descuento inválido', lambda: s.reserva('R5').confirmar(0,120), False),
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 174, in confirmar
+    raise ReservaError('No se pudo confirmar: ' + str(exc)) from exc
+ReservaError: No se pudo confirmar: Número fuera del rango permitido
+2026-11-29 05:41:30,608 INFO Fin de operación: Descuento inválido
+2026-11-29 05:41:30,608 INFO Confirmar asesoría: operación exitosa
+2026-11-29 05:41:30,608 INFO Fin de operación: Confirmar asesoría
+2026-11-29 05:41:30,608 INFO Rehabilitar equipo: operación exitosa
+2026-11-29 05:41:30,608 INFO Fin de operación: Rehabilitar equipo
+2026-11-29 05:41:30,608 INFO Confirmar equipo: operación exitosa
+2026-11-29 05:41:30,609 INFO Fin de operación: Confirmar equipo
+2026-11-29 05:41:30,609 ERROR Parámetro faltante: Cliente.__init__() missing 1 required positional argument: 'correo'
+Traceback (most recent call last):
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 233, in ejecutar
+    resultado = accion()
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 271, in <lambda>
+    ('Parámetro faltante', lambda: s.registrar_cliente('C3','Ana'), False),
+                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Downloads\Software_FJ_Final\main.py", line 208, in registrar_cliente
+    return self._agregar(self.__clientes, Cliente(*args))
+                                          ~~~~~~~^^^^^^^
+TypeError: Cliente.__init__() missing 1 required positional argument: 'correo'
+2026-11-29 05:41:30,609 INFO Fin de operación: Parámetro faltante

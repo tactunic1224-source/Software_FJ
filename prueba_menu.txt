@@ -1,0 +1,85 @@
+
+=== SOFTWARE FJ ===
+1. Registrar cliente
+2. Consultar clientes
+3. Crear servicio
+4. Consultar servicios
+5. Crear reserva
+6. Confirmar reserva
+7. Cancelar reserva
+8. Consultar reservas
+9. Ejecutar pruebas automáticas
+10. Cambiar disponibilidad
+0. Salir
+Seleccione una opción: Código: Nombre: Correo: OK    | Registrar cliente: Cliente C1: Ana
+
+=== SOFTWARE FJ ===
+1. Registrar cliente
+2. Consultar clientes
+3. Crear servicio
+4. Consultar servicios
+5. Crear reserva
+6. Confirmar reserva
+7. Cancelar reserva
+8. Consultar reservas
+9. Ejecutar pruebas automáticas
+10. Cambiar disponibilidad
+0. Salir
+Seleccione una opción: 1. Sala  2. Equipo  3. Asesoría: Código: Tarifa por hora: OK    | Crear servicio: Sala S1
+
+=== SOFTWARE FJ ===
+1. Registrar cliente
+2. Consultar clientes
+3. Crear servicio
+4. Consultar servicios
+5. Crear reserva
+6. Confirmar reserva
+7. Cancelar reserva
+8. Consultar reservas
+9. Ejecutar pruebas automáticas
+10. Cambiar disponibilidad
+0. Salir
+Seleccione una opción: Código reserva: Código cliente: Código servicio: Duración en horas: OK    | Crear reserva: Reserva R1: Pendiente | Cliente C1 | Servicio S1 | 2.0 h | Total: None
+
+=== SOFTWARE FJ ===
+1. Registrar cliente
+2. Consultar clientes
+3. Crear servicio
+4. Consultar servicios
+5. Crear reserva
+6. Confirmar reserva
+7. Cancelar reserva
+8. Consultar reservas
+9. Ejecutar pruebas automáticas
+10. Cambiar disponibilidad
+0. Salir
+Seleccione una opción: Código reserva: Impuesto % (Enter=0): Descuento % (Enter=0): OK    | Confirmar reserva: 107100.0
+
+=== SOFTWARE FJ ===
+1. Registrar cliente
+2. Consultar clientes
+3. Crear servicio
+4. Consultar servicios
+5. Crear reserva
+6. Confirmar reserva
+7. Cancelar reserva
+8. Consultar reservas
+9. Ejecutar pruebas automáticas
+10. Cambiar disponibilidad
+0. Salir
+Seleccione una opción: Reserva R1: Confirmada | Cliente C1 | Servicio S1 | 2.0 h | Total: 107100.0
+OK    | Consultar reservas: Completada
+
+=== SOFTWARE FJ ===
+1. Registrar cliente
+2. Consultar clientes
+3. Crear servicio
+4. Consultar servicios
+5. Crear reserva
+6. Confirmar reserva
+7. Cancelar reserva
+8. Consultar reservas
+9. Ejecutar pruebas automáticas
+10. Cambiar disponibilidad
+0. Salir
+Seleccione una opción: 

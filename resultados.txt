@@ -1,0 +1,24 @@
+OK    | Cliente válido: Cliente C1: Ana Ejemplo
+ERROR | Correo inválido: Correo inválido
+ERROR | Cliente duplicado: Identificador duplicado
+OK    | Crear sala: Sala S1
+OK    | Crear equipo: Equipo S2
+OK    | Crear asesoría: Asesoría S3
+ERROR | Tarifa inválida: Número fuera del rango permitido
+OK    | Reserva válida: Reserva R1: Pendiente | Cliente C1 | Servicio S1 | 2.0 h | Total: None
+OK    | Confirmar con descuento e impuesto: 107100.0
+ERROR | Duración inválida: Número fuera del rango permitido
+ERROR | Cliente inexistente: Identificador no encontrado
+OK    | Deshabilitar equipo: Completada
+OK    | Reserva de equipo: Reserva R4: Pendiente | Cliente C1 | Servicio S2 | 3.0 h | Total: None
+ERROR | Confirmar servicio no disponible: No se pudo confirmar: Servicio no disponible
+OK    | Cancelar reserva: Completada
+ERROR | Cancelar dos veces: La reserva ya fue cancelada
+OK    | Reserva asesoría: Reserva R5: Pendiente | Cliente C1 | Servicio S3 | 1.0 h | Total: None
+ERROR | Descuento inválido: No se pudo confirmar: Número fuera del rango permitido
+OK    | Confirmar asesoría: 96000.0
+OK    | Rehabilitar equipo: Completada
+OK    | Confirmar equipo: 100000.0
+ERROR | Parámetro faltante: Cliente.__init__() missing 1 required positional argument: 'correo'
+
+Pruebas con resultado esperado: 22/22
